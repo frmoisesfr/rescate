@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f21">
+  <title>Órbita de Rescate</title>
+  <link rel="icon" href="TemplateData/favicon.ico" type="image/x-icon">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: #0b0f21;
+      color: #f2f4ff;
+      font: 600 1rem system-ui, sans-serif;
+    }
+    main {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100dvh;
+      place-items: center;
+    }
+    canvas {
+      display: block;
+      width: min(100vw, 56.25vh);
+      width: min(100vw, 56.25dvh);
+      height: min(177.77778vw, 100vh);
+      height: min(177.77778vw, 100dvh);
+      aspect-ratio: 9 / 16;
+      outline: none;
+      touch-action: none;
+    }
+    @media (orientation: portrait) and (max-aspect-ratio: 9/16) {
+      main { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+      canvas { width: 100vw; height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+    }
+    #retry { border: 0; border-radius: 12px; background: #8ff7c9; color: #0b0f21; padding: 1em 2em; font: inherit }
+    canvas:focus-visible { outline: 2px solid #8ff7c9; outline-offset: -2px }
+    #startup {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: .75rem;
+      padding: 1.25rem;
+      text-align: center;
+      background: #0b0f21;
+    }
+    #startup[hidden], progress[hidden] { display: none }
+    #startup img { width: 7rem; height: 7rem }
+    progress { width: 10rem; accent-color: #8ff7c9 }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="game" tabindex="0" aria-label="Órbita de Rescate"></canvas>
+    <div id="startup">
+      <img src="TemplateData/orbita-icon.png" width="112" height="112" alt="">
+      <span id="status" role="status">Cargando Órbita de Rescate</span>
+      <progress id="progress" value="0" max="1" aria-label="Progreso de carga"></progress>
+      <button id="retry" hidden>Reintentar</button>
+    </div>
+  </main>
+  <script>
+    const canvas = document.getElementById("game");
+    const startup = document.getElementById("startup");
+    const statusText = document.getElementById("status");
+    const progress = document.getElementById("progress");
+    const retry = document.getElementById("retry");
+    retry.onclick = () => location.reload();
+    const config = {
+      devicePixelRatio: Math.min(2, window.devicePixelRatio || 1, 1080 / Math.max(1, canvas.clientWidth)),
+      dataUrl: "Build/923fe3ac18f47c172047da695e14b3b9.data.unityweb",
+      frameworkUrl: "Build/55d0d9d4703ea83df5f6d2a2ff3799b7.framework.js.unityweb",
+      codeUrl: "Build/12a9c0ddc7802d50ce5e072cf6ee7b90.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "Órbita de Rescate",
+      productVersion: "1.9"
+    };
+
+    function showLoadError(error) {
+      progress.hidden = true;
+      retry.hidden = false;
+      statusText.textContent = "No se pudo cargar el juego. Recarga la página para reintentar.";
+      console.error(error);
+    }
+
+    const loader = document.createElement("script");
+    loader.src = "Build/b86d4bce01214c3042781f89a1db8580.loader.js";
+    loader.addEventListener("load", async () => {
+      try {
+        await createUnityInstance(canvas, config, value => { progress.value = value; });
+        startup.hidden = true;
+        canvas.focus({preventScroll: true});
+      } catch (error) {
+        showLoadError(error);
+      }
+    });
+    loader.addEventListener("error", showLoadError);
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>
