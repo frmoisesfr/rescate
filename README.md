@@ -4,6 +4,10 @@
 
 Asciende entre asteroides, esquiva centinelas y llega a la baliza con al menos un punto de integridad. Cada aterrizaje abre la siguiente ruta, desde Luna Umbral hasta Núcleo Ígneo.
 
+En **Pilotos** puedes elegir al astronauta o a Pipo, el ajolote espacial. Los dos comparten los controles, las mejoras y la zona de colisión.
+
+**Experto** acelera los obstáculos móviles un 25 % y añade corrientes laterales. El aviso indica hacia dónde empuja el viento. Si te arrastra a la derecha, toca la derecha para compensar. Cada aterrizaje en este modo vale 750 puntos en lugar de 500. El entrenamiento conserva la física normal.
+
 | Impulso | Pantalla | Teclado |
 | --- | --- | --- |
 | Hacia la derecha | Toca la izquierda | A o flecha izquierda |

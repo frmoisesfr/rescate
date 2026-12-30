@@ -71,9 +71,9 @@
     retry.onclick = () => location.reload();
     const config = {
       devicePixelRatio: Math.min(2, window.devicePixelRatio || 1, 1080 / Math.max(1, canvas.clientWidth)),
-      dataUrl: "Build/fbfa2b95832c84cd0f3c0b5ca23b6362.data.unityweb",
-      frameworkUrl: "Build/e58918533d7539937850f312717ca231.framework.js.unityweb",
-      codeUrl: "Build/460e98155c82c73ec41eb1e199f7398d.wasm.unityweb",
+      dataUrl: "Build/14efb533c812e7671625f459581fd8a9.data.unityweb",
+      frameworkUrl: "Build/a6c5a2b0b3be33455bfda10e7f45259d.framework.js.unityweb",
+      codeUrl: "Build/63008093d9ca730bdfcd76ce62938a61.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "Órbita de Rescate",
@@ -88,7 +88,7 @@
     }
 
     const loader = document.createElement("script");
-    loader.src = "Build/e40bfff038645804b88550f7c53971a4.loader.js";
+    loader.src = "Build/0a68bf3e38edb02d6d4831b381f16bf1.loader.js";
     loader.addEventListener("load", async () => {
       try {
         await createUnityInstance(canvas, config, value => { progress.value = value; });
