@@ -1,4 +1,4 @@
-# Órbita de Rescate
+# Órbita de Rescate · Guardianes
 
 **[Jugar en el navegador](https://frmoisesfr.github.io/rescate/)**
 
@@ -14,23 +14,43 @@ Pulsa **Jugar** para salir con el piloto, el destino y el modo de vuelo indicado
 - **Taller** permite comparar y equipar mejoras con los cristales de tus vuelos. Los dos pilotos comparten controles, mejoras y zona de colisión.
 - En la rueda de **Ajustes** puedes cambiar el sonido, la vibración, el contraste y el tamaño de interfaz. La vibración depende del dispositivo y del navegador.
 
+## Guardianes de las alturas
+
+A mitad de la subida cambia el paisaje. En el tramo final, cruza cada onda por las dos flechas verdes. El aviso inferior indica hacia dónde moverte y cuánto falta para el cruce. La segunda fase, **Furia**, estrecha el paso. Cada onda esquivada suma **100 puntos**. Puedes aterrizar aunque falles una onda si te queda integridad.
+
+| Destino | Cielo de altura | Guardián | Ondas |
+| --- | --- | --- | ---: |
+| Luna Umbral | Jardín lunar | Solario | 3 |
+| Puerto Ferrita | Ciudad del reloj | Búho Bronce | 4 |
+| Anillo Vesper | Río de cuarzo | Reina Prisma | 4 |
+| Boreal | Aurora rosa | Nivardo | 5 |
+| Núcleo Ígneo | Eclipse de fuego | Ígneo | 5 |
+
+Para ensayar de inmediato, abre **Pilotos → Entrenamiento** y prueba **Guardián final** o **Aro de riesgo**. Los dos ejercicios usan el destino seleccionado y dejan intactos tus récords.
+
 ## Modos de vuelo
 
 **Normal** permite explorar sin límite de tiempo. **Experto** acelera los obstáculos móviles un 25 % y añade corrientes laterales. El aviso indica hacia dónde empuja el viento. Si te arrastra a la derecha, toca la derecha para compensar. Cada aterrizaje en este modo vale 750 puntos.
 
 ### Contrarreloj
 
-Selecciona **Pilotos → Contrarreloj → Listo → Jugar**. El primer impulso pone en marcha la cuenta atrás. Cada uno de los diez aros dorados suma **4 segundos** si cruzas su abertura al subir. Al dejar un aro atrás, la siguiente puerta pasa a ser el objetivo. La distancia y la dirección que aparecen arriba te ayudan a prepararte.
+Selecciona **Pilotos → Contrarreloj → Listo → Jugar**. El primer impulso pone en marcha la cuenta atrás. Hay diez puertas por ruta. Cada aro dorado suma **4 segundos**. Tres veces por misión puedes elegir en su lugar un aro rosa más estrecho, entre dos erizos, que suma **7 segundos**. Solo cuenta el primer cruce en ascenso. Si tocas un erizo, puedes perder un punto de integridad.
 
-| Destino | Tiempo de salida | Con las 10 puertas |
-| --- | ---: | ---: |
-| Luna Umbral | 41 s | 81 s |
-| Puerto Ferrita | 43 s | 83 s |
-| Anillo Vesper | 45 s | 85 s |
-| Boreal | 49 s | 89 s |
-| Núcleo Ígneo | 53 s | 93 s |
+| Destino | Salida | 10 dorados | 7 dorados y 3 rosas |
+| --- | ---: | ---: | ---: |
+| Luna Umbral | 41 s | 81 s | 90 s |
+| Puerto Ferrita | 43 s | 83 s | 92 s |
+| Anillo Vesper | 45 s | 85 s | 94 s |
+| Boreal | 49 s | 89 s | 98 s |
+| Núcleo Ígneo | 53 s | 93 s | 102 s |
 
-Aterriza antes de que se agote el tiempo. Puedes saltarte puertas si llevas margen. La pausa detiene la cuenta y el hielo solo ralentiza a los enemigos. El récord de tiempo es la duración del vuelo hasta entrar en la baliza. Se guarda por destino junto a tu progreso local en el navegador. El entrenamiento conserva las reglas normales.
+Aterriza antes de que se agote el tiempo. Puedes saltarte puertas si llevas margen. La pausa detiene la cuenta y el hielo solo ralentiza a los enemigos. El récord de tiempo es la duración del vuelo hasta entrar en la baliza.
+
+### Tu fantasma
+
+Completa un Contrarreloj para grabar tu primer fantasma en ese destino. En el siguiente intento verás la trayectoria de tu mejor vuelo grabado. En cada puerta un tiempo negativo indica ventaja y uno positivo indica retraso. El fantasma no choca ni recoge objetos. Puedes ocultarlo en **Pilotos → Contrarreloj → Fantasma** y seguir mejorando la marca.
+
+Los récords anteriores se conservan. Los vuelos previos a esta actualización carecen de grabación. El progreso y los fantasmas se guardan en el navegador y dispositivo donde juegas.
 
 ## Cómo volar
 
