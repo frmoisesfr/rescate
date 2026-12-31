@@ -3,25 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0f21">
+  <meta name="theme-color" content="#0b1951">
   <title>Órbita de Rescate</title>
   <link rel="icon" href="TemplateData/favicon.ico" type="image/x-icon">
   <style>
     * { box-sizing: border-box }
     body {
       margin: 0;
-      background: #0b0f21;
-      color: #f2f4ff;
+      background-color: #081239;
+      background-image:
+        radial-gradient(ellipse at 50% 30%, #254eaa 0%, #142e75 35%, transparent 76%),
+        radial-gradient(ellipse at 50% 104%, #49347b, transparent 70%);
+      color: #fffee9;
       font: 600 1rem system-ui, sans-serif;
     }
     main {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       display: grid;
       min-height: 100vh;
       min-height: 100dvh;
       place-items: center;
     }
+    main::before, main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle, #c0f6ff87 .75px, transparent 1.5px) 25px 11px / 171px 181px,
+                  radial-gradient(circle, #9fb6ff99 1px, transparent 1.6px) 7px 84px / 231px 293px;
+    }
+    main::after { transform: scale(1.38) rotate(-17deg); opacity: .46 }
     canvas {
       display: block;
+      box-shadow: 0 0 80px #050d33b0;
       width: min(100vw, 56.25vh);
       width: min(100vw, 56.25dvh);
       height: min(177.77778vw, 100vh);
@@ -34,29 +51,69 @@
       main { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
       canvas { width: 100vw; height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
     }
-    #retry { border: 0; border-radius: 12px; background: #8ff7c9; color: #0b0f21; padding: 1em 2em; font: inherit }
-    canvas:focus-visible { outline: 2px solid #8ff7c9; outline-offset: -2px }
+    #retry {
+      border: 3px solid ivory; border-radius: 2rem;
+      background: linear-gradient(#fff969, #ffae16); color: #0b1951;
+      padding: .8em 2em; font: inherit; cursor: pointer;
+    }
+    canvas:focus-visible { outline: 2px solid #9edfff; outline-offset: 3px }
     #startup {
       position: fixed;
       inset: 0;
       display: grid;
       place-content: center;
       justify-items: center;
-      gap: .75rem;
+      gap: 1rem;
       padding: 1.25rem;
       text-align: center;
-      background: #0b0f21;
+      background: radial-gradient(ellipse at center, #195acc, #102660 56%, #081239);
     }
     #startup[hidden], progress[hidden] { display: none }
-    #startup img { width: 7rem; height: 7rem }
-    progress { width: 10rem; accent-color: #8ff7c9 }
+    #orbit {
+      display: grid;
+      position: relative;
+      width: 9rem;
+      height: 9rem;
+      place-items: center;
+      border-radius: 50%;
+      border: 2px solid #ace9ff4f;
+      margin-bottom: .4rem;
+    }
+    #orbit::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 6px, #ffffdb 4px, #ffd145 5px, transparent 7px);
+      animation: orbit 1.85s linear infinite;
+    }
+    #startup img { width: 7rem; height: 7rem; animation: float 2.8s ease-in-out infinite }
+    #status { font-size: clamp(1rem, 4vw, 1.3rem); font-weight: 800; text-shadow: 0 2px 3px #081239 }
+    progress {
+      appearance: none;
+      width: min(16rem, 76vw);
+      height: 1rem;
+      overflow: hidden;
+      border: 2px solid #b1f1ff;
+      border-radius: 1rem;
+      background: #091649;
+      accent-color: #ffce35;
+    }
+    progress::-webkit-progress-bar { background: transparent }
+    progress::-webkit-progress-value { background: linear-gradient(#fff881, #ffae19); border-radius: 1rem }
+    progress::-moz-progress-bar { background: linear-gradient(#fff881, #ffae19); border-radius: 1rem }
+    @keyframes orbit { to { transform: rotate(360deg) } }
+    @keyframes float { 50% { transform: translateY(-.3rem) rotate(4deg) } }
+    @media (prefers-reduced-motion: reduce) {
+      #orbit::before, #startup img { animation: none }
+    }
   </style>
 </head>
 <body>
   <main>
-    <canvas id="game" tabindex="0" aria-label="Órbita de Rescate"></canvas>
+    <canvas id="game" tabindex="0" aria-label="Órbita de Rescate. Usa las flechas o A y D para impulsarte, espacio para subir y Escape para pausar."></canvas>
     <div id="startup">
-      <img src="TemplateData/orbita-icon.png" width="112" height="112" alt="">
+      <div id="orbit"><img src="TemplateData/orbita-icon.png" width="112" height="112" alt=""></div>
       <span id="status" role="status">Cargando Órbita de Rescate</span>
       <progress id="progress" value="0" max="1" aria-label="Progreso de carga"></progress>
       <button id="retry" hidden>Reintentar</button>
@@ -71,9 +128,9 @@
     retry.onclick = () => location.reload();
     const config = {
       devicePixelRatio: Math.min(2, window.devicePixelRatio || 1, 1080 / Math.max(1, canvas.clientWidth)),
-      dataUrl: "Build/5a78f4375a9ec969b4fe7d0c6b91b173.data.unityweb",
-      frameworkUrl: "Build/381f5a8f48472f6e3a9eedc20ed127af.framework.js.unityweb",
-      codeUrl: "Build/45b71f827d07e0093a7ff3ef4f11a6ec.wasm.unityweb",
+      dataUrl: "Build/e5063bdfa6912a0e2333bd750a243771.data.unityweb",
+      frameworkUrl: "Build/9f3e992209741dca329b148e1eff23ce.framework.js.unityweb",
+      codeUrl: "Build/e27dc9e85efb2a3a34362584235acb44.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "Órbita de Rescate",
@@ -88,7 +145,7 @@
     }
 
     const loader = document.createElement("script");
-    loader.src = "Build/30b4392fad4b56985cb2e037076fb009.loader.js";
+    loader.src = "Build/04e4baf0d183daa4ff4b0bda520686f3.loader.js";
     loader.addEventListener("load", async () => {
       try {
         await createUnityInstance(canvas, config, value => { progress.value = value; });
